@@ -1,0 +1,110 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "cl": "https://w3id.org/canonlists/"
+  },
+  "@id": "cl:guardian-2026/p1fkf94q5v",
+  "@type": "ItemList",
+  "author": {
+    "@id": "cl:p1fkf94q5v"
+  },
+  "isPartOf": {
+    "@id": "cl:guardian-2026"
+  },
+  "itemListOrder": {
+    "@id": "https://schema.org/ItemListOrderAscending"
+  },
+  "numberOfItems": 10,
+  "itemListElement": [
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w19h89cwhp",
+      "@type": "ListItem",
+      "position": 1,
+      "name": "The Lord of the Rings",
+      "item": {
+        "@id": "cl:w19h89cwhp"
+      }
+    },
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w1c76b44cn",
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Middlemarch",
+      "item": {
+        "@id": "cl:w1c76b44cn"
+      }
+    },
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w18w3s3qkf",
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Things Fall Apart",
+      "item": {
+        "@id": "cl:w18w3s3qkf"
+      }
+    },
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w1327mrmhd",
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Earthsea",
+      "item": {
+        "@id": "cl:w1327mrmhd"
+      }
+    },
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w11kc48qnr",
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Pnin",
+      "item": {
+        "@id": "cl:w11kc48qnr"
+      }
+    },
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w15r5stczn",
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Bleak House",
+      "item": {
+        "@id": "cl:w15r5stczn"
+      }
+    },
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w1bs3djhn2",
+      "@type": "ListItem",
+      "position": 7,
+      "name": "The Heart of Midlothian",
+      "item": {
+        "@id": "cl:w1bs3djhn2"
+      }
+    },
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w10cs6shh1",
+      "@type": "ListItem",
+      "position": 8,
+      "name": "The War of the Worlds",
+      "item": {
+        "@id": "cl:w10cs6shh1"
+      }
+    },
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w1v16jdvfv",
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Beloved",
+      "item": {
+        "@id": "cl:w1v16jdvfv"
+      }
+    },
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w13pjfgtfh",
+      "@type": "ListItem",
+      "position": 10,
+      "name": "The Inverted World",
+      "item": {
+        "@id": "cl:w13pjfgtfh"
+      }
+    }
+  ]
+}

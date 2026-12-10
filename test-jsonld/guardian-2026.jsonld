@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "cl": "https://w3id.org/canonlists/",
+    "wd": "http://www.wikidata.org/entity/"
+  },
+  "@id": "cl:guardian-2026",
+  "@type": "CreativeWork",
+  "name": "The 100 best novels",
+  "datePublished": "2026",
+  "publisher": {
+    "@type": "Organization",
+    "name": "The Guardian",
+    "sameAs": {
+      "@id": "wd:Q11148"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "cl": "https://w3id.org/canonlists/",
+    "wd": "http://www.wikidata.org/entity/"
+  },
+  "@graph": [
+    {
+      "@id": "cl:p1m62scfg4",
+      "@type": "Person",
+      "name": "J.R.R. Tolkien",
+      "sameAs": {
+        "@id": "wd:Q892"
+      }
+    },
+    {
+      "@id": "cl:p1m9h8vfvg",
+      "@type": "Person",
+      "name": "George Eliot",
+      "sameAs": {
+        "@id": "wd:Q131333"
+      }
+    },
+    {
+      "@id": "cl:p1w998d238",
+      "@type": "Person",
+      "name": "Chinua Achebe",
+      "sameAs": {
+        "@id": "wd:Q155845"
+      }
+    },
+    {
+      "@id": "cl:p1zcgvz2xf",
+      "@type": "Person",
+      "name": "Ursula K. Le Guin",
+      "sameAs": {
+        "@id": "wd:Q181659"
+      }
+    },
+    {
+      "@id": "cl:p1mjtd1thz",
+      "@type": "Person",
+      "name": "Vladimir Nabokov",
+      "sameAs": {
+        "@id": "wd:Q36591"
+      }
+    },
+    {
+      "@id": "cl:p184s05hr8",
+      "@type": "Person",
+      "name": "Charles Dickens",
+      "sameAs": {
+        "@id": "wd:Q5686"
+      }
+    },
+    {
+      "@id": "cl:p14g91bwr8",
+      "@type": "Person",
+      "name": "Walter Scott",
+      "sameAs": {
+        "@id": "wd:Q79025"
+      }
+    },
+    {
+      "@id": "cl:p1tqdcfh12",
+      "@type": "Person",
+      "name": "H. G. Wells",
+      "sameAs": {
+        "@id": "wd:Q42511"
+      }
+    },
+    {
+      "@id": "cl:p1gtv7w0cz",
+      "@type": "Person",
+      "name": "Toni Morrison",
+      "sameAs": {
+        "@id": "wd:Q72334"
+      }
+    },
+    {
+      "@id": "cl:p12m7rx46p",
+      "@type": "Person",
+      "name": "Christopher Priest",
+      "sameAs": {
+        "@id": "wd:Q707796"
+      }
+    }
+  ]
+}

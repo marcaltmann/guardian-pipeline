@@ -45,32 +45,60 @@ A vote with no optional fields has fewer possible states. If `rank` could be nul
 
 ## Contents
 
-- `adam-roberts.jsonld`: one schema.org `Person` (Adam Roberts) with the id `cl:p1fkf94q5v` and a `sameAs` link to Wikidata `Q350734`. The prefix `cl:` expands to `https://w3id.org/canonlists/`.
-- `main.py`: parses that file with rdflib and prints it as Turtle, to check that the JSON-LD context gives the expected triples.
+Example data: Adam Roberts's ballot in the Guardian 2026 poll, taken from the pipeline data. The prefix `cl:` expands to `https://w3id.org/canonlists/` and `clv:` to `https://w3id.org/canonlists/vocab/`.
 
-It uses the root project's environment. Its one extra dependency, `rdflib`, is in the root `dev` dependency group, which `uv run` installs by default. Run it from the repository root:
+| File | What it shows |
+| --- | --- |
+| `adam-roberts.jsonld` | The voter: a schema.org `Person` with the id `cl:p1fkf94q5v` and `sameAs` Wikidata `Q350734` |
+| `authors.jsonld` | The ten authors on his ballot, as `Person`s with `p1` ids and Wikidata links |
+| `works.jsonld` | The ten works, as `Book`s with `w1` ids, an `author` link and Wikidata links. Earthsea is a `BookSeries`, because its Wikidata entry is the series |
+| `guardian-2026.jsonld` | The canon: a `CreativeWork` with the readable id `cl:guardian-2026`, published by The Guardian |
+| `votes-adam-roberts.jsonld` | The ten votes as flat records (`voter`, `work`, `rank`, `canon`), as in the proposed vote model |
+| `ballot-adam-roberts.jsonld` | The same ballot as a schema.org `ItemList` of `ListItem`s, with Adam Roberts as `author` and the canon as `isPartOf` |
+| `main.py` | Loads all the files into one graph, prints it as Turtle and runs the checks below |
+| `mint.py` | Mints new ids and validates existing ones |
+
+The scripts use the root project's environment. Their one extra dependency, `rdflib`, is in the root `dev` dependency group, which `uv run` installs by default. Run them from the repository root:
 
 ```sh
-uv run test-jsonld/main.py
+uv run test-jsonld/main.py           # print the graph and check it
+uv run test-jsonld/mint.py w1 5      # mint five work ids
+uv run test-jsonld/mint.py --check p1fkf94q5v
 ```
+
+`main.py` exits with an error if:
+- a minted id has a wrong check character
+- an id is referenced but described nowhere
+- a vote's rank differs from its list item's position
+
+## Design choices in the examples
+
+These are suggestions to discuss, not decisions.
+
+- **Vote vocabulary:** schema.org has no type for a vote in a poll; `VoteAction` is meant for elections. The votes therefore use their own small vocabulary (`clv:Vote`, `clv:voter`, `clv:work`, `clv:rank`, `clv:canon`). The JSON keys stay plain, and the mapping lives in the `@context`.
+- **Votes and ballots share ids:** each vote has the same id as the matching `ListItem` in the ballot. Loaded together, they become one node that is both a `clv:Vote` and a `schema:ListItem`. So the flat vote records can be the stored data, and the `ItemList` a published view of the same votes.
+- **Vote ids come from the work, not the rank:** a vote's id is `<canon>/<voter>/<work>`, for example `cl:guardian-2026/p1fkf94q5v/w19h89cwhp`. With unranked ballots every vote has rank 1, so ids built from the rank would collide.
+- **Ballot ids:** a ballot's id is `<canon>/<voter>`.
+- **Mentions vs. entities:** a list item's `name` is the title as the voter wrote it. Its `item` points to the work entity.
 
 ## How it fits the plan
 
-- **Ids** follow the NOID style: the betanumeric alphabet `0123456789bcdfghjkmnpqrstvwxz`, a shoulder (`w1` works, `p1` persons, `v1` pseudonymous voters) and a final NCDA check character computed over the local part. In `p1fkf94q5v`, `p1` is the shoulder and `v` is the check character.
+- **Ids** follow the NOID style: the betanumeric alphabet `0123456789bcdfghjkmnpqrstvwxz`, a shoulder (`w1` works, `p1` persons, `v1` pseudonymous voters), a random blade of seven characters and a final NCDA check character computed over the local part. In `p1fkf94q5v`, `p1` is the shoulder and `v` is the check character.
   Plain sequential ids like Wikidata's (`W1`, `W2`, …) were the alternative.
+- **Canons** keep readable slugs such as `guardian-2026` instead of minted ids.
 - **IRIs** take the form `https://w3id.org/<namespace>/<id>`, for example `https://w3id.org/canonlists/p1fkf94q5v`. The namespace is registered with w3id.org, and opening the IRI in a browser redirects to the JSON document, hosted for example on GitHub Pages. The namespace `canonlists` is a working choice, not final.
 - **External links** such as Wikidata are optional `sameAs` properties. They are not the entity's id.
 
 ## Not done yet
 
-- Example JSON for persons, works and votes, collected in a shared pad for discussion
-- Ballots as `ItemList`s of `ListItem`s (`position`, `item`, voter as `author`)
-- Work entities (`Book`, with a `kind` and `hasPart`)
+- A shared pad with these examples for discussion
+- Work kinds beyond `Book` and `BookSeries` (collection, oeuvre), and `hasPart`
 - The manual registry of minted ids
 - A JSON-LD output stage in the pipeline
 
 ## Open questions
 
-- **Votes and schema.org:** how the flat vote record above maps to schema.org, and how it relates to the earlier idea of ballots as `ItemList`s.
 - **Partly public polls (kind 2):** how to mark a poll whose ballots are only partly known.
-- **Work types:** `Book` probably isn't enough, because some works aren't books.
+- **Kind of list:** whether a canon should state which of the five kinds it is.
+- **Work types:** `Book` probably isn't enough, because some works aren't books. The examples use `BookSeries` for Earthsea; other kinds still need types.
+- **Canon type:** the canon is typed as a plain `CreativeWork` for now.

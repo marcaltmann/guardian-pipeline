@@ -1,0 +1,102 @@
+{
+  "@context": {
+    "cl": "https://w3id.org/canonlists/",
+    "clv": "https://w3id.org/canonlists/vocab/",
+    "Vote": "clv:Vote",
+    "voter": {
+      "@id": "clv:voter",
+      "@type": "@id"
+    },
+    "work": {
+      "@id": "clv:work",
+      "@type": "@id"
+    },
+    "rank": "clv:rank",
+    "canon": {
+      "@id": "clv:canon",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w19h89cwhp",
+      "@type": "Vote",
+      "voter": "cl:p1fkf94q5v",
+      "work": "cl:w19h89cwhp",
+      "rank": 1,
+      "canon": "cl:guardian-2026"
+    },
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w1c76b44cn",
+      "@type": "Vote",
+      "voter": "cl:p1fkf94q5v",
+      "work": "cl:w1c76b44cn",
+      "rank": 2,
+      "canon": "cl:guardian-2026"
+    },
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w18w3s3qkf",
+      "@type": "Vote",
+      "voter": "cl:p1fkf94q5v",
+      "work": "cl:w18w3s3qkf",
+      "rank": 3,
+      "canon": "cl:guardian-2026"
+    },
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w1327mrmhd",
+      "@type": "Vote",
+      "voter": "cl:p1fkf94q5v",
+      "work": "cl:w1327mrmhd",
+      "rank": 4,
+      "canon": "cl:guardian-2026"
+    },
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w11kc48qnr",
+      "@type": "Vote",
+      "voter": "cl:p1fkf94q5v",
+      "work": "cl:w11kc48qnr",
+      "rank": 5,
+      "canon": "cl:guardian-2026"
+    },
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w15r5stczn",
+      "@type": "Vote",
+      "voter": "cl:p1fkf94q5v",
+      "work": "cl:w15r5stczn",
+      "rank": 6,
+      "canon": "cl:guardian-2026"
+    },
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w1bs3djhn2",
+      "@type": "Vote",
+      "voter": "cl:p1fkf94q5v",
+      "work": "cl:w1bs3djhn2",
+      "rank": 7,
+      "canon": "cl:guardian-2026"
+    },
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w10cs6shh1",
+      "@type": "Vote",
+      "voter": "cl:p1fkf94q5v",
+      "work": "cl:w10cs6shh1",
+      "rank": 8,
+      "canon": "cl:guardian-2026"
+    },
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w1v16jdvfv",
+      "@type": "Vote",
+      "voter": "cl:p1fkf94q5v",
+      "work": "cl:w1v16jdvfv",
+      "rank": 9,
+      "canon": "cl:guardian-2026"
+    },
+    {
+      "@id": "cl:guardian-2026/p1fkf94q5v/w13pjfgtfh",
+      "@type": "Vote",
+      "voter": "cl:p1fkf94q5v",
+      "work": "cl:w13pjfgtfh",
+      "rank": 10,
+      "canon": "cl:guardian-2026"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "cl": "https://w3id.org/canonlists/",
+    "wd": "http://www.wikidata.org/entity/"
+  },
+  "@graph": [
+    {
+      "@id": "cl:w19h89cwhp",
+      "@type": "Book",
+      "name": "The Lord of the Rings",
+      "author": {
+        "@id": "cl:p1m62scfg4"
+      },
+      "sameAs": {
+        "@id": "wd:Q15228"
+      }
+    },
+    {
+      "@id": "cl:w1c76b44cn",
+      "@type": "Book",
+      "name": "Middlemarch",
+      "author": {
+        "@id": "cl:p1m9h8vfvg"
+      },
+      "sameAs": {
+        "@id": "wd:Q313129"
+      }
+    },
+    {
+      "@id": "cl:w18w3s3qkf",
+      "@type": "Book",
+      "name": "Things Fall Apart",
+      "author": {
+        "@id": "cl:p1w998d238"
+      },
+      "sameAs": {
+        "@id": "wd:Q622400"
+      }
+    },
+    {
+      "@id": "cl:w1327mrmhd",
+      "@type": "BookSeries",
+      "name": "Earthsea",
+      "author": {
+        "@id": "cl:p1zcgvz2xf"
+      },
+      "sameAs": {
+        "@id": "wd:Q116546"
+      }
+    },
+    {
+      "@id": "cl:w11kc48qnr",
+      "@type": "Book",
+      "name": "Pnin",
+      "author": {
+        "@id": "cl:p1mjtd1thz"
+      },
+      "sameAs": {
+        "@id": "wd:Q289815"
+      }
+    },
+    {
+      "@id": "cl:w15r5stczn",
+      "@type": "Book",
+      "name": "Bleak House",
+      "author": {
+        "@id": "cl:p184s05hr8"
+      },
+      "sameAs": {
+        "@id": "wd:Q883305"
+      }
+    },
+    {
+      "@id": "cl:w1bs3djhn2",
+      "@type": "Book",
+      "name": "The Heart of Midlothian",
+      "author": {
+        "@id": "cl:p14g91bwr8"
+      },
+      "sameAs": {
+        "@id": "wd:Q2091094"
+      }
+    },
+    {
+      "@id": "cl:w10cs6shh1",
+      "@type": "Book",
+      "name": "The War of the Worlds",
+      "author": {
+        "@id": "cl:p1tqdcfh12"
+      },
+      "sameAs": {
+        "@id": "wd:Q213019"
+      }
+    },
+    {
+      "@id": "cl:w1v16jdvfv",
+      "@type": "Book",
+      "name": "Beloved",
+      "author": {
+        "@id": "cl:p1gtv7w0cz"
+      },
+      "sameAs": {
+        "@id": "wd:Q971767"
+      }
+    },
+    {
+      "@id": "cl:w13pjfgtfh",
+      "@type": "Book",
+      "name": "The Inverted World",
+      "author": {
+        "@id": "cl:p12m7rx46p"
+      },
+      "sameAs": {
+        "@id": "wd:Q1623320"
+      }
+    }
+  ]
+}
