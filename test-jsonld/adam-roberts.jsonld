@@ -1,0 +1,11 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "cl": "https://w3id.org/canonlists/",
+    "wd": "http://www.wikidata.org/entity/"
+  },
+  "@id": "cl:p1fkf94q5v",
+  "@type": "Person",
+  "name": "Adam Roberts",
+  "sameAs": { "@id": "wd:Q350734" }
+}
