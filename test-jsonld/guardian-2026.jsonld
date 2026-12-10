@@ -2,10 +2,15 @@
   "@context": {
     "@vocab": "https://schema.org/",
     "cl": "https://w3id.org/canonlists/",
-    "wd": "http://www.wikidata.org/entity/"
+    "clv": "https://w3id.org/canonlists/vocab/",
+    "wd": "http://www.wikidata.org/entity/",
+    "listKind": {
+      "@id": "clv:listKind",
+      "@type": "@id"
+    }
   },
   "@id": "cl:guardian-2026",
-  "@type": "CreativeWork",
+  "@type": ["ItemList", "clv:Canon"],
   "name": "The 100 best novels",
   "datePublished": "2026",
   "publisher": {
@@ -14,5 +19,9 @@
     "sameAs": {
       "@id": "wd:Q11148"
     }
-  }
+  },
+  "itemListOrder": {
+    "@id": "https://schema.org/ItemListOrderAscending"
+  },
+  "listKind": "clv:AllBallotsPublic"
 }

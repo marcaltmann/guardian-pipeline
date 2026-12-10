@@ -4,13 +4,15 @@ Checks:
 - every minted id (shoulders w1, p1, v1) has a correct NCDA check character
 - every cl: id that is referenced is also described somewhere
 - where a vote is also a ballot's list item, its rank equals the item's position
+- every canon states its list kind and its order (ranked or unordered)
+- a vote has a rank if and only if its canon is ranked
 """
 
 import re
 import sys
 from pathlib import Path
 
-from rdflib import Graph, Namespace, URIRef
+from rdflib import RDF, Graph, Namespace, URIRef
 
 from mint import is_valid
 
@@ -18,6 +20,15 @@ HERE = Path(__file__).parent
 CL = Namespace('https://w3id.org/canonlists/')
 CLV = Namespace('https://w3id.org/canonlists/vocab/')
 SCHEMA = Namespace('https://schema.org/')
+LIST_KINDS = {
+    CLV.AllBallotsPublic,
+    CLV.SomeBallotsPublic,
+    CLV.JuryList,
+    CLV.PublishedPersonalList,
+    CLV.PersonalFavourites,
+}
+RANKED = {SCHEMA.ItemListOrderAscending, SCHEMA.ItemListOrderDescending}
+ORDERS = RANKED | {SCHEMA.ItemListUnordered}
 MINTED = re.compile(r'^(w1|p1|v1)[0-9a-z]+$')
 
 
@@ -46,6 +57,21 @@ def main():
         position = g.value(vote, SCHEMA.position)
         if position is not None and position != rank:
             problems.append(f'rank {rank} != position {position}: {vote}')
+
+    for canon in g.subjects(RDF.type, CLV.Canon):
+        if g.value(canon, CLV.listKind) not in LIST_KINDS:
+            problems.append(f'canon without a known list kind: {canon}')
+        if g.value(canon, SCHEMA.itemListOrder) not in ORDERS:
+            problems.append(f'canon without a known itemListOrder: {canon}')
+
+    for vote in g.subjects(RDF.type, CLV.Vote):
+        canon = g.value(vote, CLV.canon)
+        ranked = g.value(canon, SCHEMA.itemListOrder) in RANKED
+        has_rank = g.value(vote, CLV.rank) is not None
+        if ranked and not has_rank:
+            problems.append(f'vote without rank in ranked canon: {vote}')
+        if not ranked and has_rank:
+            problems.append(f'vote with rank in unranked canon: {vote}')
 
     print(f'{len(g)} triples, {len(cl_ids)} cl: ids', file=sys.stderr)
     for p in problems:
