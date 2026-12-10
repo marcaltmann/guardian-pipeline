@@ -9,7 +9,7 @@ authors = [
     { name = "Ashley Lau", email = "ashley.lau@fu-berlin.de" },
     { name = "Jonah Lubin", email = "jonah0lubin@gmail.com" },
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 dependencies = [
     "jsbeautifier>=2.0.3",
     "requests>=2.34.2",
